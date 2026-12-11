@@ -30,15 +30,18 @@ git push -u origin main
 
 ## Deploy Live (Free Hosting)
 
-### 1. Deploy Backend on Render (Docker: Node + FFmpeg + yt-dlp)
-1. Go to [Render](https://render.com) → **New +** → **Blueprint** (or **Web Service**) and connect your GitHub repo.
-2. Render automatically reads `render.yaml` (or choose **Docker** with Root Directory `backend`).
-3. Set environment variable `FRONTEND_ORIGIN` to your Vercel URL (once created, or `*` during initial testing).
-4. Copy your deployed backend URL (e.g. `https://sadsong-studio-backend.onrender.com`).
+### Option A: Deploy Both Services on Railway
+1. Push this repo to GitHub.
+2. In [Railway](https://railway.com), create a **New Project → Deploy from GitHub repo**.
+3. **Backend Service**:
+   - Set **Root Directory** to `backend` (Railway uses [backend/Dockerfile](backend/Dockerfile) + [backend/railway.toml](backend/railway.toml) with FFmpeg and `yt-dlp`).
+   - Add variable `FRONTEND_ORIGIN` = `*` (update to your frontend domain once deployed), and generate a public domain under **Settings → Networking**.
+4. **Frontend Service**:
+   - Click **+ Create → GitHub Repo** in the same Railway project, set **Root Directory** to `frontend` ([frontend/railway.toml](frontend/railway.toml)).
+   - Add variable `NEXT_PUBLIC_API_URL` = your backend public Railway URL (e.g. `https://sadsong-backend.up.railway.app`).
+   - Generate a public domain under **Settings → Networking**, then update `FRONTEND_ORIGIN` on the backend service to match it.
 
-### 2. Deploy Frontend on Vercel (Next.js)
-1. Go to [Vercel](https://vercel.com) → **Add New Project** → import your GitHub repo.
-2. Set **Root Directory** to `frontend`.
-3. Add environment variable:
-   - `NEXT_PUBLIC_API_URL` = `https://sadsong-studio-backend.onrender.com` (your Render backend URL)
-4. Click **Deploy**, then update `FRONTEND_ORIGIN` on Render to your final `https://...vercel.app` URL.
+### Option B: Backend on Render + Frontend on Vercel
+1. Go to [Render](https://render.com) → **New +** → **Blueprint** and connect your GitHub repo (`render.yaml` deploys `backend/` via Docker).
+2. Go to [Vercel](https://vercel.com) → **Add New Project** → import your GitHub repo with **Root Directory** set to `frontend`, and set `NEXT_PUBLIC_API_URL` to your Render backend URL.
+3. Update `FRONTEND_ORIGIN` on Render to your final `https://...vercel.app` URL.
