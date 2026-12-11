@@ -55,3 +55,22 @@ export const LIMITS = {
 
 export const PORT = Number(process.env.PORT || 4000);
 export const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || '*';
+
+// Optional YouTube cookies for datacenter hosts (e.g. Railway) where YouTube requires auth
+export const YOUTUBE_COOKIES_PATH = (() => {
+  const targetPath = path.join(STORAGE_ROOT, 'yt-cookies.txt');
+  const raw = process.env.YOUTUBE_COOKIES || '';
+  const b64 = process.env.YOUTUBE_COOKIES_B64 || '';
+  if (b64.trim()) {
+    fs.writeFileSync(targetPath, Buffer.from(b64.trim(), 'base64').toString('utf8'));
+    return targetPath;
+  }
+  if (raw.trim()) {
+    fs.writeFileSync(targetPath, raw);
+    return targetPath;
+  }
+  if (process.env.YOUTUBE_COOKIES_PATH && fs.existsSync(process.env.YOUTUBE_COOKIES_PATH)) {
+    return process.env.YOUTUBE_COOKIES_PATH;
+  }
+  return null;
+})();

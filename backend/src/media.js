@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { FFMPEG_DIR, FFMPEG_PATH, FFPROBE_PATH, SONG_CACHE_DIR, YTDLP_PATH } from './config.js';
+import { FFMPEG_DIR, FFMPEG_PATH, FFPROBE_PATH, SONG_CACHE_DIR, YOUTUBE_COOKIES_PATH, YTDLP_PATH } from './config.js';
 
 function runProcess(cmd, args, { collectStdoutBuffer = false } = {}) {
   return new Promise((resolve, reject) => {
@@ -219,9 +219,22 @@ export async function getYoutubeSongAsset(videoId) {
       if (FFMPEG_DIR) {
         args.push('--ffmpeg-location', FFMPEG_DIR);
       }
+      if (YOUTUBE_COOKIES_PATH) {
+        args.push('--cookies', YOUTUBE_COOKIES_PATH);
+      }
       args.push(`https://www.youtube.com/watch?v=${videoId}`);
 
-      await runProcess(YTDLP_PATH, args);
+      try {
+        await runProcess(YTDLP_PATH, args);
+      } catch (ytErr) {
+        const msg = ytErr instanceof Error ? ytErr.message : String(ytErr);
+        if (/Sign in to confirm you.?re not a bot/i.test(msg)) {
+          throw new Error(
+            'YouTube blocked this server IP without cookies. Add YOUTUBE_COOKIES_B64 (your exported YouTube cookies.txt in base64) in Railway Variables, or upload an MP3/M4A/WAV file instead.'
+          );
+        }
+        throw ytErr;
+      }
 
       if (!fs.existsSync(cachedAudio)) {
         // Fallback: check if yt-dlp produced another extension

@@ -36,6 +36,7 @@ git push -u origin main
 3. **Backend Service**:
    - Set **Root Directory** to `backend` (Railway uses [backend/Dockerfile](backend/Dockerfile) + [backend/railway.toml](backend/railway.toml) with FFmpeg and `yt-dlp`).
    - Add variable `FRONTEND_ORIGIN` = `*` (update to your frontend domain once deployed), and generate a public domain under **Settings → Networking**.
+   - **YouTube on Cloud IPs**: YouTube often shows `"Sign in to confirm you're not a bot"` on datacenter IPs (like Railway). If that happens, either export your YouTube `cookies.txt` (base64-encoded) into `YOUTUBE_COOKIES_B64` on the backend service, run locally (`npm run dev`), or use **Upload my own song** (MP3/M4A/WAV).
 4. **Frontend Service**:
    - Click **+ Create → GitHub Repo** in the same Railway project, set **Root Directory** to `frontend` ([frontend/railway.toml](frontend/railway.toml)).
    - Add variable `NEXT_PUBLIC_API_URL` = your backend public Railway URL (e.g. `https://sadsong-backend.up.railway.app`).
