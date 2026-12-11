@@ -1,0 +1,20 @@
+{
+  "name": "sadsong-studio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "postinstall": "node -e \"try{const p=require('ffmpeg-static');if(!require('fs').existsSync(p))require('child_process').execFileSync('node',[require.resolve('ffmpeg-static/install.js')],{stdio:'inherit'})}catch{}\""
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

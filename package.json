@@ -1,0 +1,16 @@
+{
+  "name": "sadsong-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SadSong Studio — Instagram Reels sad song video editor",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "concurrently -n API,WEB -c magenta,cyan \"npm --prefix backend start\" \"npm --prefix frontend start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
