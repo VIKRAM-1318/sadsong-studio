@@ -1,13 +1,12 @@
 FROM node:20-bookworm-slim
 
-# Install ffmpeg, python3, and yt-dlp for server-side audio/video processing
+# Install ffmpeg, python3, pip, and yt-dlp[default] (includes yt-dlp-ejs + curl_cffi)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     python3 \
-    curl \
+    python3-pip \
     ca-certificates \
-  && curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp \
-  && chmod a+rx /usr/local/bin/yt-dlp \
+  && pip3 install --no-cache-dir --break-system-packages "yt-dlp[default]" \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -21,7 +20,7 @@ ENV NODE_ENV=production
 ENV PORT=4000
 ENV FFMPEG_PATH=/usr/bin/ffmpeg
 ENV FFPROBE_PATH=/usr/bin/ffprobe
-ENV YTDLP_PATH=/usr/local/bin/yt-dlp
+ENV YTDLP_PATH=yt-dlp
 
 EXPOSE 4000
 

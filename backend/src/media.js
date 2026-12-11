@@ -205,8 +205,12 @@ export async function getYoutubeSongAsset(videoId) {
       const outputTemplate = path.join(SONG_CACHE_DIR, `${videoId}.%(ext)s`);
       const args = [
         '--no-playlist',
+        '--js-runtimes',
+        'node',
+        '--remote-components',
+        'ejs:github',
         '-f',
-        'bestaudio[ext=m4a]/bestaudio',
+        'bestaudio[ext=m4a]/bestaudio/best',
         '-x',
         '--audio-format',
         'm4a',
