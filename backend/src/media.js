@@ -28,7 +28,7 @@ function runProcess(cmd, args, { collectStdoutBuffer = false } = {}) {
 
     child.on('close', (code) => {
       if (code !== 0) {
-        reject(new Error(`${path.basename(cmd)} exited with code ${code}: ${stderrText.slice(-600)}`));
+        reject(new Error(`${path.basename(cmd)} exited with code ${code}: ${stderrText.slice(-1500)}`));
         return;
       }
       resolve({
@@ -206,6 +206,8 @@ export async function getYoutubeSongAsset(videoId) {
       const args = [
         '--no-playlist',
         '--js-runtimes',
+        'deno',
+        '--js-runtimes',
         'node',
         '--remote-components',
         'ejs:github',
@@ -216,7 +218,6 @@ export async function getYoutubeSongAsset(videoId) {
         'm4a',
         '--audio-quality',
         '0',
-        '--no-warnings',
         '-o',
         outputTemplate,
       ];
@@ -232,6 +233,7 @@ export async function getYoutubeSongAsset(videoId) {
         await runProcess(YTDLP_PATH, args);
       } catch (ytErr) {
         const msg = ytErr instanceof Error ? ytErr.message : String(ytErr);
+        console.error(`[yt-dlp error for ${videoId}]`, msg);
         if (/Sign in to confirm you.?re not a bot/i.test(msg)) {
           throw new Error(
             'YouTube blocked this server IP without cookies. Add YOUTUBE_COOKIES_B64 (your exported YouTube cookies.txt in base64) in Railway Variables, or upload an MP3/M4A/WAV file instead.'

@@ -1,12 +1,15 @@
 FROM node:20-bookworm-slim
 
-# Install ffmpeg, python3, pip, and yt-dlp[default] (includes yt-dlp-ejs + curl_cffi)
+# Install ffmpeg, python3, pip, unzip, deno (primary yt-dlp JS runtime), and latest yt-dlp[default]
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     python3 \
     python3-pip \
+    curl \
+    unzip \
     ca-certificates \
-  && pip3 install --no-cache-dir --break-system-packages "yt-dlp[default]" \
+  && curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh \
+  && pip3 install --no-cache-dir --break-system-packages --pre "yt-dlp[default]" \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
